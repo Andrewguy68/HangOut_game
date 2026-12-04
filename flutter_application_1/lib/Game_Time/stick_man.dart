@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 
 class drawMan extends CustomPainter {
+  //stick figure color, taken from the app theme
+  final Color color;
   final int frame; // Animation value to control line position
-  drawMan(this.frame,);
+  drawMan(this.frame, this.color);
 
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.black // Line color
+    //line color, from the theme
+      ..color = color
       ..style = PaintingStyle.stroke // Stroke style
       ..strokeWidth = 5.0; // Stroke width
     
@@ -42,7 +45,8 @@ class drawMan extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant drawMan oldDelegate) {
-    return oldDelegate.frame != frame; // Repaint the line continuously
+    //repaint when the frame of the theme color changes
+    return oldDelegate.frame != frame || oldDelegate.color != color;
   }
 }
 

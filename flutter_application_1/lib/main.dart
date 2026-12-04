@@ -59,6 +59,17 @@ class MyApp extends StatelessWidget {
                 foregroundColor: colorScheme.onPrimary,
               ),
             ),
+
+            scaffoldBackgroundColor: Color.alphaBlend(
+              colorScheme.primaryContainer.withAlpha(80),
+              colorScheme.surface,
+            ),
+
+            appBarTheme: AppBarTheme(
+              backgroundColor: colorScheme.primaryContainer,
+              foregroundColor: colorScheme.onPrimaryContainer,
+              centerTitle: true,
+            ), 
             textTheme: TextTheme(
               headlineLarge: GoogleFonts.honk(
                 fontSize: 48,
