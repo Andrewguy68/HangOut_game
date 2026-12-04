@@ -73,9 +73,7 @@ class _AuthFormState extends State<AuthForm> {
             textInputAction: TextInputAction.next,
             validator: widget.usernameValidator,
             decoration: const InputDecoration(
-              border: OutlineInputBorder(),
               labelText: 'Username',
-              labelStyle: TextStyle(fontSize: 20),
             ),
           ),
           const SizedBox(height: 20.0),
@@ -87,9 +85,7 @@ class _AuthFormState extends State<AuthForm> {
             onFieldSubmitted: (_) => _submit(),
             validator: widget.passwordValidator,
             decoration: const InputDecoration(
-              border: OutlineInputBorder(),
               labelText: 'Password',
-              labelStyle: TextStyle(fontSize: 20),
             ),
           ),
           if (_error != null)

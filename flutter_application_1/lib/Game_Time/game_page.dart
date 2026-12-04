@@ -146,9 +146,7 @@ class _GameTimeState extends State<GameTime> {
               child: TextField(
                 controller: guessController,
                 decoration: const InputDecoration(
-                  border: OutlineInputBorder(),
                   labelText: 'Enter a Letter',
-                  labelStyle: TextStyle(fontSize: 20),
                 ),
               ),
             ),
