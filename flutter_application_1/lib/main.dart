@@ -33,6 +33,12 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    //built once so the button theme below can reuse the same colors.
+    final colorScheme = ColorScheme.fromSeed(
+      seedColor: Colors.orange,
+      primary: const Color.fromARGB(255, 181, 26, 26),
+      secondary: const Color.fromARGB(236, 249, 116, 55),
+    );
     return AuthScope(
       service: authService,
       child: WordScope(
@@ -40,8 +46,19 @@ class MyApp extends StatelessWidget {
         child: MaterialApp(
           title: 'Hang-Out!',
           theme: ThemeData(
-            colorScheme: ColorScheme.fromSeed(seedColor: Colors.orange, primary: const Color.fromARGB(255, 181, 26, 26), secondary: const Color.fromARGB(236, 249, 116, 55)),
+            colorScheme: colorScheme,
             useMaterial3: true,
+            inputDecorationTheme: const InputDecorationTheme(
+              border: OutlineInputBorder(),
+              labelStyle: TextStyle(fontSize: 20),
+            ),
+
+            elevatedButtonTheme: ElevatedButtonThemeData(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: colorScheme.primary,
+                foregroundColor: colorScheme.onPrimary,
+              ),
+            ),
             textTheme: TextTheme(
               headlineLarge: GoogleFonts.honk(
                 fontSize: 48,
