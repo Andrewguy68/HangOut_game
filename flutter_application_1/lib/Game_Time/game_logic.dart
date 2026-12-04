@@ -181,7 +181,11 @@ class GameLogicState extends State<GameLogic> {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        CustomPaint(size: const Size(300, 300), painter: drawMan(frame)),
+        //the stick figure takes its color from the theme
+        CustomPaint(
+          size: const Size(300, 300),
+          painter: drawMan(frame, Theme.of(context).colorScheme.onSurface),
+        ),
         Text(
           displayWord(),
           style: const TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
